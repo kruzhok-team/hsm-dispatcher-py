@@ -1,5 +1,11 @@
 # hsm-dispatcher-py project changelog
 
+## Unreleased
+
+Added:
+- `hsmd.conventions`: the convention comments and the ASCII names of the
+  elements, shared by the code generators (moved from `hsm-to-python`).
+
 ## Version 0.2.1
 
 Added:

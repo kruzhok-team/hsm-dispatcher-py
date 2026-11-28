@@ -574,3 +574,18 @@ SHOW                                  no time: right after the previous item
 | `read(text)` | a `Stream`: `items` and `timers` (`'model'` or `'recorded'`); a bad line is a `StreamError` with `line` |
 | `write(stream)` | the text: the times in seconds, three decimals |
 | `Item` | `time` (seconds, `None` when untimed), `name`, `parameters`, `line` |
+
+## The conventions of the code generators
+
+`hsmd.conventions` holds what the code generators of the diagrams
+(`hsm-to-python`, `hsm-to-c`) share beside the reader: the convention comments
+and the ASCII names of the elements.
+
+| Member of `hsmd.conventions` | Meaning |
+|---|---|
+| `SECTION_INIT`, `SECTION_SCRIPTS`, `SECTION_ARGUMENTS`, `SECTION_LOOP`, `SECTIONS` | the keys of the convention comments: `global initialization`, `init scripts`, `arguments`, `loop` |
+| `normalize(key)` | the key of a comment: case, underscores, extra spaces and a trailing colon ignored, `SM Constructor Arguments` is `arguments` |
+| `sections(machines, keys=SECTIONS)` | key -> the lines of the convention comments of the machines (formal by name, informal by the first line), the document order, a repeated key appended |
+| `latin(text)` | the text in Latin letters: the Cyrillic ones transliterated, the others without accents |
+| `identifier(text)` | the text with every non-identifier character replaced by `_` |
+| `ascii_name(text)` | an ASCII identifier of the text: `Отсчет` is `Otschet`, `2nd state` is `_2nd_state` |

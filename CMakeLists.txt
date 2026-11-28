@@ -20,6 +20,7 @@ install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/hsmd/__init__.py
               ${CMAKE_CURRENT_SOURCE_DIR}/hsmd/components.py
               ${CMAKE_CURRENT_SOURCE_DIR}/hsmd/stream.py
               ${CMAKE_CURRENT_SOURCE_DIR}/hsmd/session.py
+              ${CMAKE_CURRENT_SOURCE_DIR}/hsmd/conventions.py
         DESTINATION ${PYTHON_INSTALL_DIR}/hsmd)
 
 install(FILES ${CMAKE_CURRENT_SOURCE_DIR}/ChangeLog.md
@@ -47,6 +48,9 @@ if(Python3_FOUND)
            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/test)
   add_test(NAME session
            COMMAND ${Python3_EXECUTABLE} -B session_test.py
+           WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/test)
+  add_test(NAME conventions
+           COMMAND ${Python3_EXECUTABLE} -B conventions_test.py
            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/test)
 endif()
 

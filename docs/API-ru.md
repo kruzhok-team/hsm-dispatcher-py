@@ -579,3 +579,18 @@ SHOW                                  без времени: сразу посл
 | `read(text)` | `Stream`: `items` и `timers` (`'model'` или `'recorded'`); неверная строка — `StreamError` с `line` |
 | `write(stream)` | текст: время в секундах, три знака после запятой |
 | `Item` | `time` (секунды, `None` без времени), `name`, `parameters`, `line` |
+
+## Соглашения генераторов кода
+
+`hsmd.conventions` содержит то, что генераторы кода диаграмм (`hsm-to-python`,
+`hsm-to-c`) используют совместно, помимо чтения документа: условные
+комментарии и имена элементов в ASCII.
+
+| Член `hsmd.conventions` | Значение |
+|---|---|
+| `SECTION_INIT`, `SECTION_SCRIPTS`, `SECTION_ARGUMENTS`, `SECTION_LOOP`, `SECTIONS` | ключи условных комментариев: `global initialization`, `init scripts`, `arguments`, `loop` |
+| `normalize(key)` | ключ комментария: регистр, подчёркивания, лишние пробелы и двоеточие в конце не учитываются, `SM Constructor Arguments` — это `arguments` |
+| `sections(machines, keys=SECTIONS)` | ключ -> строки условных комментариев машин (формальных по имени, неформальных по первой строке) в порядке документа, повторный ключ дописывается |
+| `latin(text)` | текст латиницей: кириллица транслитерируется, у прочих букв убираются диакритические знаки |
+| `identifier(text)` | текст, в котором каждый символ, недопустимый в идентификаторе, заменён на `_` |
+| `ascii_name(text)` | идентификатор ASCII из текста: `Отсчет` — это `Otschet`, `2nd state` — это `_2nd_state` |
