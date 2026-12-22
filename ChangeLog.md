@@ -1,6 +1,6 @@
 # hsm-dispatcher-py project changelog
 
-## Version 0.2.2 (unreleased)
+## Version 0.2.2
 
 Added:
 - `hsmd.conventions`: the convention comments and the ASCII names of the
