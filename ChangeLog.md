@@ -1,5 +1,11 @@
 # hsm-dispatcher-py project changelog
 
+## Version 0.2.3
+
+Changed:
+- a diagram with a `do/` activity or with several regions in a state, which
+  libcyberiadamlpp 1.3 reads, is refused with a clear error.
+
 ## Version 0.2.2
 
 Added:

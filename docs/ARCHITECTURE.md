@@ -755,8 +755,8 @@ DispatcherError  DocumentError  ActionError  ExecutionError  StoppedError
 | 3 | orthogonal regions and `do/` activities |
 | sessions (done) | `step()`, `tick(run=False)`, `timers`, `machines()`, `queued()`, `hsmd.stream`, `hsmd.session` for the plugin sessions of the editor |
 
-Stage 3 needs the support of the regions and of the `do/` blocks in
-`libcyberiadamlpp` first: the library rejects both today.
+`libcyberiadamlpp` 1.3 reads the regions and the `do/` activities, the reader refuses both
+until stage 3.
 
 ## Testing
 

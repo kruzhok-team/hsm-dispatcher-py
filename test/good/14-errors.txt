@@ -66,5 +66,9 @@
 ! DocumentError: machine 'G', state 'a', entry, line 2: invalid syntax
 > error load 14-errors-history.graphml
 ! no error
+> error load 14-errors-do.graphml
+! DocumentError: machine 'G', state 'a': the do activity is not supported
+> error load 14-errors-regions.graphml
+! DocumentError: machine 'G', state 'a': several regions are not supported
 > error load nosuch.graphml
 ! DocumentError: File Exception: Cannot open file nosuch.graphml

@@ -139,6 +139,8 @@ def _read_state_actions(element, vertex, machine):
             vertex.entry.append(Block(action.get_behavior(), where + ', entry'))
         elif atype == CyberiadaML.actionExit:
             vertex.exit.append(Block(action.get_behavior(), where + ', exit'))
+        elif atype != CyberiadaML.actionTransition:
+            raise DocumentError("{}: the do activity is not supported".format(where))
         else:
             internal += 1
             ident = '{}#{}'.format(vertex.id, internal)
@@ -171,6 +173,10 @@ def _read_vertex(element, parent, machine):
         vertex.submachine = element.get_submachine_reference()
     add_vertex(vertex, parent, machine)
     if vertex.is_state():
+        # the older bindings and cyberiadaml-py refuse several regions themselves
+        if hasattr(element, 'has_regions') and element.has_regions():
+            raise DocumentError("{}, state '{}': several regions are not supported".format(
+                machine.where(), vertex.id))
         _read_state_actions(element, vertex, machine)
         for child in element.get_children():
             _read_vertex(child, vertex, machine)

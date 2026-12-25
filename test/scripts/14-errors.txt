@@ -23,4 +23,6 @@ send NOTHING
 error load 14-errors-type.graphml
 error load 14-errors-syntax.graphml
 error load 14-errors-history.graphml
+error load 14-errors-do.graphml
+error load 14-errors-regions.graphml
 error load nosuch.graphml
